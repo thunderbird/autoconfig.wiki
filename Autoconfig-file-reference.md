@@ -11,7 +11,10 @@ and documents the structure of the XML elements that can be found in one.
 The type of an XML element is either a simple type such as "string" or "number",
 or a more complex type. In this latter case, the complex type is documented in a
 section with the same name. If the complex type is made up of multiple values
-from either attributes or nested XML elements, those are described in a table.
+from either attributes or nested XML elements, those values are described in a
+table, which describes the location (attribute or child element), type and
+occurrence (how many times this attribute or child element can appear) for each
+of them.
 
 This page does not include full examples of autoconfig files, though it's
 recommended to refer to files included in [the ISP database
