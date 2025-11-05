@@ -153,5 +153,6 @@ the service and how to configure it with third-party clients.
 ### Description
 
 A description element features a `lang` attribute, which value is the IETF
-language tag matching the description's language. Its value is a string, which
-contains a short human-readable description of the page (typically its title).
+language tag matching the description's language. The value of the `descr`
+element is a string, which contains a short human-readable description of the
+page (typically its title).
