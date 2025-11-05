@@ -24,10 +24,10 @@ An autoconfig file is an XML file which describes the technical configuration
 relevant to a given service provider. Its top-level element is named
 `clientConfig` and has the following structure:
 
-| name          | location  | type          | description                                        |
-| ------------- | --------- | ------------- | -------------------------------------------------- |
-| version       | attribute | string        | The version string `1.1`.                          |
-| emailProvider | child     | EmailProvider | The email service provider described in this file. |
+| name          | location  | type          | occurrence | description                                        |
+| ------------- | --------- | ------------- | ---------- | -------------------------------------------------- |
+| version       | attribute | string        | 1          | The version string `1.1`.                          |
+| emailProvider | child     | EmailProvider | 1          | The email service provider described in this file. |
 
 ## EmailProvider
 
