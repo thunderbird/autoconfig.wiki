@@ -1,5 +1,3 @@
-# Autoconfig file reference
-
 This page documents the structure of an autoconfig file. Autoconfig files help
 clients automatically detect a user's configuration based on their email
 address's domain, and are either hosted by Thunderbird's ISP database or by the
