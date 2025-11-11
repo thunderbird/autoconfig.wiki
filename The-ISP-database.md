@@ -45,11 +45,18 @@ ISPDB is deployed in two places:
 - The production server (https://autoconfig.thunderbird.net/v1.1/), which is
   updated every time a new commit is pushed to the `prod` branch
 
+Deploying changes to production is thus done by merging `master` into `prod` and
+pushing. No additional step is required, as this will then trigger a webhook
+request which will in turn trigger a redeploy of the production ISPDB. The
+production ISPDB endpoint is protected by a Cloudflare frontend, so it might be
+necessary to wait a bit for changes to appear as caches expire.
+
 When deploying ISPDB, [the script in
 `tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
-is ran for all the files in the `ispdb/` folder, with the `-a` command-line
-argument so that a copy of a given file is created for each `<domain>` element
-it contains. The `.xml` extensions of the files are also dropped in the process.
+is ran automatically for all the files in the `ispdb/` folder, with the `-a`
+command-line argument so that a copy of a given file is created for each
+`<domain>` element it contains. The `.xml` extensions of the files are also
+dropped in the process.
 
 For example, this means that [the file for
 `att.net`](https://github.com/thunderbird/autoconfig/blob/master/ispdb/att.net.xml)
@@ -83,9 +90,9 @@ it `local_mirror`:
 mkdir local_mirror
 ```
 
-Now we need to apply the same operation that is automatically applied to
-ISPDB's source files when it gets deployed. This operation needs to be run again
-after each modification of the ISPDB source files.
+Now we need to apply the same operation that is automatically applied to ISPDB's
+source files when it gets deployed. This operation needs to be run again after
+each modification of the ISPDB source files.
 
 ```bash
 python tools/convert.py -a -d local_mirror ispdb/*
