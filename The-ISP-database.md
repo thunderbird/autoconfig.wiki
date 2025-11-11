@@ -83,7 +83,7 @@ it `local_mirror`:
 mkdir local_mirror
 ```
 
-Now, we need to apply the same operation that is automatically applied to
+Now we need to apply the same operation that is automatically applied to
 ISPDB's source files when it gets deployed. This operation needs to be run again
 after each modification of the ISPDB source files.
 
