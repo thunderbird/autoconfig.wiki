@@ -1,5 +1,5 @@
 The Thunderbird ISP database, also referred to as "ISPDB" is a collection of
-[autoconfig files](The-autoconfg-file) hosted on the thunderbird.net domain
+[autoconfig files](The-autoconfig-file) hosted on the thunderbird.net domain
 (https://autoconfig.thunderbird.net/v1.1/).
 
 This collection of files is located in the `ispdb/` folder from this repository.
