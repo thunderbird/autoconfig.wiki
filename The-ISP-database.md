@@ -16,8 +16,9 @@ their own configuration much better than we, the ISPDB maintainers do, and we
 usually can only do a limited amount of testing to verify an ISPDB configuration
 is, and remains correct.
 
-We're always happy to help providers with writing and setting up their
-autoconfig file - feel free to ask for help in the [autoconfig mailing
+Documentation on writing and hosting an autoconfig file can be found on [this
+page](The-autoconfig-file), and we're always happy to help providers with this.
+Feel free to ask for help in the [autoconfig mailing
 list](https://thunderbird.topicbox.com/groups/autoconfig) whenever necessary.
 
 Users of service providers who won't set up their own autoconfig file, even with
