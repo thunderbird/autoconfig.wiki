@@ -4,6 +4,25 @@ The Thunderbird ISP database, also referred to as "ISPDB" is a collection of
 
 This collection of files is located in the `ispdb/` folder from this repository.
 
+## What goes into ISPDB
+
+ISPDB's main role is to provide autoconfig files for large mail service
+providers we haven't managed to get to host their own file. Whenever possible,
+we prefer that providers host their own autoconfig files as they are, in this
+case, a more trustworthy source than ISPDB. This also contributes to easing the
+maintenance of the autoconfig file (by not involving an additional third-party),
+and ensuring the configuration described stays accurate. Service providers know
+their own configuration much better than we, the ISPDB maintainers do, and we
+usually can only do a limited amount of testing to verify an ISPDB configuration
+is, and remains correct.
+
+We're always happy to help providers with writing and setting up their
+autoconfig file - feel free to ask for help in the [autoconfig mailing
+list](https://thunderbird.topicbox.com/groups/autoconfig) whenever necessary.
+
+Users of service providers who won't set up their own autoconfig file, even with
+our help, can feel free to open an issue or pull request on this repository.
+
 ## Querying ISPDB
 
 Clients can query the configuration for any given domain, by sending a `GET`
@@ -17,24 +36,6 @@ the content of the relevant configuration file. See the [autoconfig file
 reference](Autoconfig-file-reference) for more information on the format and
 structure used in these files. If no configuration is found, the response is a
 standard `404 Not Found` status.
-
-## What goes into ISPDB
-
-ISPDB's main role is to provide autoconfig files for large mail service
-providers we haven't managed to get to host their own file. Whenever possible,
-we prefer that providers host their own autoconfig files, to ease their
-maintenance process (by not involving an additional third-party such as ISPDB),
-and ensure the configuration described stays accurate. Service providers know
-their own configuration much better than we, the ISPDB maintainers do, and we
-usually can only do a limited amount of testing to verify an ISPDB configuration
-is correct.
-
-We're always happy to help providers with writing and setting up their
-autoconfig file - feel free to ask for help in the [autoconfig mailing
-list](https://thunderbird.topicbox.com/groups/autoconfig) whenever necessary.
-
-Users of service providers who won't set up their own autoconfig file, even with
-our help, can feel free to open an issue or pull request on this repository.
 
 ## Deploying ISPDB
 
