@@ -47,11 +47,22 @@ ISPDB is deployed in two places:
 - The production server (https://autoconfig.thunderbird.net/v1.1/), which is
   updated every time a new commit is pushed to the `prod` branch
 
-Deploying changes to production is thus done by merging `master` into `prod` and
-pushing. No additional step is required, as this will then trigger a webhook
-request which will in turn trigger a redeploy of the production ISPDB. The
-production ISPDB endpoint is protected by a Cloudflare frontend, so it might be
-necessary to wait a bit for changes to appear as caches expire.
+Before deploying to the production server, changes must first be deployed to the
+staging server and manually validated.
+
+Once the changes have been deployed to the staging server, they can be deployed
+to the production server by opening a PR to `prod`. This PR will need to pass an
+[extra CI
+workflow](https://github.com/thunderbird/autoconfig/actions/workflows/staging-check.yml)
+that doesn't apply to other PRs, which checks that the version of ISPDB deployed
+on staging matches the local output of the
+[`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
+script. When merging, do **remember to select the "Create merge commit" option**
+so the history of the `master` and `prod` branches stay in sync, which makes
+future deployments easier.
+
+The production ISPDB endpoint is protected by a Cloudflare frontend, so it might
+be necessary to wait a bit for changes to appear as caches expire.
 
 When deploying ISPDB, [the script in
 `tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
