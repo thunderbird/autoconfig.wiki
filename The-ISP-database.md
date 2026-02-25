@@ -84,8 +84,8 @@ configuration for any given domain included in the database.
 When testing how changes to an autoconfig file affects a client, it might be
 helpful to set up a local mirror of ISPDB. Fortunately, since ISPDB isn't much
 more than a collection of static files, this is rather easy. This section
-describes a very simple solution for spinning up a local mirror using Python's
-built-in HTTP static file server, but can be adapted fairly easily to different
+describes a very simple solution for spinning up a local mirror using a simple
+Python HTTP static file server, but can be adapted fairly easily to different
 requirements.
 
 The first step, if this hasn't already been done, is to clone this repository
@@ -115,11 +115,10 @@ Finally, we can start the HTTP static file server:
 
 ```bash
 cd local_mirror
-python -m http.server
+python ../tools/run_local_server.py
 ```
 
-The local ISPDB should be available at `http://127.0.0.1:8000` (assuming the
-default port for Python's HTTP server).
+The local ISPDB should be available at `http://127.0.0.1:8000`.
 
 In order to test it, we'll need to point a client to it. This may differ from
 client to client, some might not allow using an alternative ISPDB URL without
@@ -127,3 +126,9 @@ code changes. Thunderbird allows setting the ISPDB URL by opening the config
 editor (available through the general settings), and setting the
 `mailnews.auto_config_url` preference to the local ISPDB's URL
 (`http://127.0.0.1:8000` in this example).
+
+> [!NOTE]
+> Python's built-in HTTP static file server (`python -m http.server`) can also
+> be used instead of the `run_local_server.py` script, however the latter also
+> sets the `Content-Type` header to `application/xml` in responses, which might
+> work better with some clients.
