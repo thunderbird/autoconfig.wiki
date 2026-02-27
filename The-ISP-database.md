@@ -38,47 +38,6 @@ reference](Autoconfig-file-reference) for more information on the format and
 structure used in these files. If no configuration is found, the response is a
 standard `404 Not Found` status.
 
-## Deploying ISPDB
-
-ISPDB is deployed in two places:
-
-- The staging server (https://autoconfig-stage.thunderbird.net/v1.1/), which is
-  updated every time a new commit is pushed to the `master` branch
-- The production server (https://autoconfig.thunderbird.net/v1.1/), which is
-  updated every time a new commit is pushed to the `prod` branch
-
-Before deploying to the production server, changes must first be deployed to the
-staging server and manually validated.
-
-Once the changes have been deployed to the staging server, they can be deployed
-to the production server by opening a PR to `prod`. This PR will need to pass an
-[extra CI
-workflow](https://github.com/thunderbird/autoconfig/actions/workflows/staging-check.yml)
-that doesn't apply to other PRs, which checks that the version of ISPDB deployed
-on staging matches the local output of the
-[`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
-script. When merging, do **remember to select the "Create merge commit" option**
-so the history of the `master` and `prod` branches stay in sync, which makes
-future deployments easier.
-
-The production ISPDB endpoint is protected by a Cloudflare frontend, so it might
-be necessary to wait a bit for changes to appear as caches expire.
-
-When deploying ISPDB, [the script in
-`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
-is ran automatically for all the files in the `ispdb/` folder, with the `-a`
-command-line argument so that a copy of a given file is created for each
-`<domain>` element it contains. The `.xml` extensions of the files are also
-dropped in the process.
-
-For example, this means that [the file for
-`att.net`](https://github.com/thunderbird/autoconfig/blob/master/ispdb/att.net.xml)
-is copied at `ameritech.net`, `bellsouth.net`, and so on.
-
-This is to make it easier to reuse the same configuration for multiple domains
-owned by the same service provider, while still allowing clients to query the
-configuration for any given domain included in the database.
-
 ## Using a local mirror for testing and development
 
 When testing how changes to an autoconfig file affects a client, it might be
@@ -132,3 +91,44 @@ editor (available through the general settings), and setting the
 > be used instead of the `run_local_server.py` script, however the latter also
 > sets the `Content-Type` header to `application/xml` in responses, which might
 > work better with some clients.
+
+## Deploying ISPDB
+
+ISPDB is deployed in two places:
+
+- The staging server (https://autoconfig-stage.thunderbird.net/v1.1/), which is
+  updated every time a new commit is pushed to the `master` branch
+- The production server (https://autoconfig.thunderbird.net/v1.1/), which is
+  updated every time a new commit is pushed to the `prod` branch
+
+Before deploying to the production server, changes must first be deployed to the
+staging server and manually validated.
+
+Once the changes have been deployed to the staging server, they can be deployed
+to the production server by opening a PR to `prod`. This PR will need to pass an
+[extra CI
+workflow](https://github.com/thunderbird/autoconfig/actions/workflows/staging-check.yml)
+that doesn't apply to other PRs, which checks that the version of ISPDB deployed
+on staging matches the local output of the
+[`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
+script. When merging, do **remember to select the "Create merge commit" option**
+so the history of the `master` and `prod` branches stay in sync, which makes
+future deployments easier.
+
+The production ISPDB endpoint is protected by a Cloudflare frontend, so it might
+be necessary to wait a bit for changes to appear as caches expire.
+
+When deploying ISPDB, [the script in
+`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
+is ran automatically for all the files in the `ispdb/` folder, with the `-a`
+command-line argument so that a copy of a given file is created for each
+`<domain>` element it contains. The `.xml` extensions of the files are also
+dropped in the process.
+
+For example, this means that [the file for
+`att.net`](https://github.com/thunderbird/autoconfig/blob/master/ispdb/att.net.xml)
+is copied at `ameritech.net`, `bellsouth.net`, and so on.
+
+This is to make it easier to reuse the same configuration for multiple domains
+owned by the same service provider, while still allowing clients to query the
+configuration for any given domain included in the database.
