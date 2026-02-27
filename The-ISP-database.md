@@ -96,33 +96,26 @@ editor (available through the general settings), and setting the
 
 ISPDB is deployed in two places:
 
-- The staging server (https://autoconfig-stage.thunderbird.net/v1.1/), which is
+- The staging server (https://autoconfig-stage.thunderbird.net), which is
   updated every time a new commit is pushed to the `master` branch
-- The production server (https://autoconfig.thunderbird.net/v1.1/), which is
+- The production server (https://autoconfig.thunderbird.net), which is
   updated every time a new commit is pushed to the `prod` branch
 
-Before deploying to the production server, changes must first be deployed to the
-staging server and manually validated.
+### The `convert.py` script
 
-Once the changes have been deployed to the staging server, they can be deployed
-to the production server by opening a PR to `prod`. This PR will need to pass an
-[extra CI
-workflow](https://github.com/thunderbird/autoconfig/actions/workflows/staging-check.yml)
-that doesn't apply to other PRs, which checks that the version of ISPDB deployed
-on staging matches the local output of the
-[`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
-script. When merging, do **remember to select the "Create merge commit" option**
-so the history of the `master` and `prod` branches stay in sync, which makes
-future deployments easier.
+Whenever ISPDB is deployed on either the staging or production server,
+[automation in the thunderbird-website
+repository](https://github.com/thunderbird/thunderbird-website/blob/master/docker/scripts/update-autoconfig.sh)
+generates the final XML files that will be served to users in a `v1.1` folder
+(e.g. `https://autoconfig.thunderbird.net/v1.1/example.com`), as well as a file
+named `generated_files.json` on the root path. This file is a JSON list
+containing the names of all the files generated in `v1.1`.
 
-The production ISPDB endpoint is protected by a Cloudflare frontend, so it might
-be necessary to wait a bit for changes to appear as caches expire.
-
-When deploying ISPDB, [the script in
-`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py)
-is ran automatically for all the files in the `ispdb/` folder, with the `-a`
-command-line argument so that a copy of a given file is created for each
-`<domain>` element it contains. The `.xml` extensions of the files are also
+The generation of all these files is partly done through [the script in
+`tools/convert.py`](https://github.com/thunderbird/autoconfig/blob/master/tools/convert.py).
+This script is ran automatically for all the files in the `ispdb/` folder, with
+the `-a` command-line argument so that a copy of a given file is created for
+each `<domain>` element it contains. The `.xml` extensions of the files are also
 dropped in the process.
 
 For example, this means that [the file for
@@ -132,3 +125,38 @@ is copied at `ameritech.net`, `bellsouth.net`, and so on.
 This is to make it easier to reuse the same configuration for multiple domains
 owned by the same service provider, while still allowing clients to query the
 configuration for any given domain included in the database.
+
+> [!NOTE]
+> `generated_files.json` is not checked into this repitory, as it is generated
+> automatically upon running `convert.py`.
+
+### Deployment process
+
+The process of deploying new changes to ISPDB should be as follows:
+
+1. Merge the changes to `master`
+2. Manually validate that the staging server is in the correct state
+3. Open a PR from `master` to `prod`
+
+> [!NOTE]
+> The PR in step 3 will need to pass an [extra CI
+> workflow](https://github.com/thunderbird/autoconfig/actions/workflows/staging-check.yml)
+> that doesn't apply to other PRs, which checks that the version of ISPDB
+> deployed on staging matches the local output of `convert.py`.
+>
+> Once this workflow succeeds, it will also post a new comment on the PR
+> highlighting changes to the production `generated_files.json` file merging it
+> will incur.
+
+When changes are pushed to either `master` or `prod`, [a
+workflow](https://github.com/thunderbird/autoconfig/blob/master/.github/workflows/trigger-website-deploy.yml)
+is triggered to, in turn, trigger [another workflow on the thunderbird-website
+repository](https://github.com/thunderbird/thunderbird-website/blob/master/.github/workflows/deploy.yml)
+that automatically redeploys the relevant environment (which includes running
+the aforementioned file generation).
+
+If the staging and/or production servers do not look like what you expect after
+pushing to `master` and/or `prod`, you can check the [thunderbird-website
+actions](https://github.com/thunderbird/thunderbird-website/actions) and see if
+a "Deploy [...] - triggered by autoconfig..." workflow run has been triggered
+(with the commit hash for the changes you pushed).
