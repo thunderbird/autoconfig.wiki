@@ -149,9 +149,9 @@ The process of deploying new changes to ISPDB should be as follows:
 > will incur.
 
 When changes are pushed to either `master` or `prod`, [a
-workflow](https://github.com/thunderbird/autoconfig/blob/master/.github/workflows/trigger-website-deploy.yml)
+workflow](https://github.com/thunderbird/autoconfig/actions/workflows/trigger-website-deploy.yml)
 is triggered to, in turn, trigger [another workflow on the thunderbird-website
-repository](https://github.com/thunderbird/thunderbird-website/blob/master/.github/workflows/deploy.yml)
+repository](https://github.com/thunderbird/thunderbird-website/actions/workflows/deploy.yml)
 that automatically redeploys the relevant environment (which includes running
 the aforementioned file generation).
 
