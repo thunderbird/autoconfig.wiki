@@ -127,7 +127,7 @@ owned by the same service provider, while still allowing clients to query the
 configuration for any given domain included in the database.
 
 > [!NOTE]
-> `generated_files.json` is not checked into this repitory, as it is generated
+> `generated_files.json` is not checked into this repository, as it is generated
 > automatically upon running `convert.py`.
 
 ### Deployment process
