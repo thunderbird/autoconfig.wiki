@@ -3,13 +3,13 @@ should try to automatically apply for accounts that belong to a given email
 service provider. The reference for the format and structure of autoconfig files
 can be found on [this page](Autoconfig-file-reference).
 
-Autoconfig files are served either by the provider directly, or by [the
-Thunderbird ISP database](The-ISP-database). Clients should always prefer
-autoconfig files served directly by service providers over those served by the
-ISP database, as the service provider is, in this case, a more trustworthy
-source than a third-party tool such as the ISP database. In addition to this, a
-file maintained by the service provider themselves is almost always guaranteed
-to be more accurrate than one served by a third-party tool.
+Autoconfig files are served either by the provider directly, or by [the Mozilla
+ISP database](The-ISP-database). Clients should always prefer autoconfig files
+served directly by service providers over those served by the ISP database, as
+the service provider is, in this case, a more trustworthy source than a
+third-party tool such as the ISP database. In addition to this, a file
+maintained by the service provider themselves is almost always guaranteed to be
+more accurrate than one served by a third-party tool.
 
 ## Hosting an autoconfig file
 
@@ -53,7 +53,7 @@ DNS record for `example.com` points to `mx.emailprovider.tld`:
 3. `https://autoconfig.emailprovider.tld/mail/config-v1.1.xml`: the subdomain
    URL with the "base" domain from `example.com`'s `MX` DNS record
 
-Note that autoconfig files served by the Thunderbird ISP database always have a
+Note that autoconfig files served by the Mozilla ISP database always have a
 lower priority than autoconfig files hosted by the providers themselves. In the
 example above, a database hit for `example.com` would fit between items 2 and 3
 of the priority order, and a database hit for `emailprovider.tld` would fit
