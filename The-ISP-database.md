@@ -16,6 +16,9 @@ their own configuration much better than we, the ISPDB maintainers do, and we
 usually can only do a limited amount of testing to verify an ISPDB configuration
 is, and remains correct.
 
+As such, ISPDB should be considered mainly as a safety net to fall back on if a
+suitable configuration cannot be found on the provider's own infrastructure.
+
 Documentation on writing and hosting an autoconfig file can be found on [this
 page](The-autoconfig-file), and we're always happy to help providers with this.
 Feel free to ask for help in the [autoconfig mailing
