@@ -64,7 +64,7 @@ DNS record for `example.com` points to `mx.emailprovider.tld`:
 
 > [!NOTE]
 > Clients that support plaintext HTTP URLs should consider those at a lower
-> priority than their HTTPS counterpart, as HTTP traffic is unencrypted and
+> priority than their HTTPS counterparts, as HTTP traffic is unencrypted and
 > unauthenticated.
 
 Note that autoconfig files served by the Mozilla ISP database always have a
