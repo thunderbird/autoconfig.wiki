@@ -62,6 +62,11 @@ DNS record for `example.com` points to `mx.emailprovider.tld`:
 3. `https://autoconfig.emailprovider.tld/mail/config-v1.1.xml`: the subdomain
    URL with the "base" domain from `example.com`'s `MX` DNS record
 
+> [!NOTE]
+> Clients that support plaintext HTTP URLs should consider those at a lower
+> priority than their HTTPS counterpart, as HTTP traffic is unencrypted and
+> unauthenticated.
+
 Note that autoconfig files served by the Mozilla ISP database always have a
 lower priority than autoconfig files hosted by the providers themselves. In the
 example above, a database hit for `example.com` would fit between items 2 and 3
