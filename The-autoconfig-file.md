@@ -29,12 +29,6 @@ For each of these URLs, a `emailaddress` query parameter may be passed with the
 user's email address, to allow providers to tailor the configuration to the
 specific user when necessary.
 
-> [!NOTE]
-> Some clients might also support the plaintext HTTP version of these URLs (such
-> as Thunderbird with its default configuration), though using them is not
-> recommended as it might cause users' email addresses to leak over an unsecured
-> connection.
-
 Additionally, some clients (including Thunderbird) might perform a similar
 lookup using the domain featured in the `MX` DNS record for the domain part of
 the email address, stripped down to its "base" domain (i.e. `example.com` in
